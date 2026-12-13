@@ -1,0 +1,63 @@
+MSWL2  -  how to reproduce the result in the record
+===================================================
+
+Files in this folder
+--------------------
+MSWL2_dispersion.txt   Rayleigh-wave dispersion picks (frequency in Hz, slowness in s/m).
+                     Original file name: MSWL2_newpick_disp.txt
+MSWL2_ellipticity.txt  Array-median RayDec ellipticity (frequency, median, geometric
+                     standard deviation across nodes). Original file name: ellipticity_MSWL2_median_flagged.txt
+
+Settings
+--------
+Parameterisation family reported : fine-surface (FS)
+Dispersion band inverted         : 4.7-19.6 Hz  (command limits: --disp-band 4.3 19.7)
+Ellipticity band inverted        : 2-8 Hz
+Maximum model depth              : 104 m
+Poisson's ratio                  : 0.20-0.49
+Optimiser runs                   : 6 per parameterisation
+
+Notes
+-----
+13 of the 15 deployed nodes had data.
+The four picks below 4.7 Hz form a plateau and are left out by --disp-band.
+
+Run (from the top folder of the repository)
+-------------------------------------------
+Step 1. Inversion. Writes the model ensemble and a quality-control figure.
+
+python code/jointinversion_FSauto_v4.py MSWL2 \
+    --disp sites/MSWL2/MSWL2_dispersion.txt \
+    --ell sites/MSWL2/MSWL2_ellipticity.txt \
+    --disp-band 4.3 19.7 --ell-band 2 8 --fine-surface --fs-bridge auto \
+    --max-depth 104 --nu-max 0.49 --maxrun 6 \
+    --outdir results/MSWL2_FS
+
+Step 2. Look at the quality-control figure
+        results/MSWL2_FS/MSWL2_QC_parameterisations.png
+        and decide which parameterisations to keep.
+
+Step 3. Final figure, profile and VS30 from the kept parameterisations.
+
+python code/replot5.py MSWL2 \
+    --disp sites/MSWL2/MSWL2_dispersion.txt \
+    --ell sites/MSWL2/MSWL2_ellipticity.txt \
+    --disp-band 4.3 19.7 --ell-band 2 8 \
+    --frac 0.1 --band-mode pooled --log-freq --layout pub --shade-resolution \
+    --zmax 104 --freq 2 25 --ell-freq 0.1 25 --vel 200 1100 --vs 0 2500 --ell-y 0 3.5 \
+    --outdir results/MSWL2_FS
+
+Result in the record
+--------------------
+Parameterisations kept : FS5 to FS9 (all five)
+VS30 (m/s), median (16th-84th percentile) : 427 (405-453)
+Site class (NEHRP / ASSCM) : C/CD
+
+Outputs (in the --outdir folder)
+--------------------------------
+MSWL2_ensemble.pkl               all sampled models and misfits
+MSWL2_QC_parameterisations.png   fit of each parameterisation
+MSWL2_RESULT.png / .pdf          dispersion, ellipticity and VS profile
+MSWL2_profile.csv                median VS profile and percentile band with depth
+MSWL2_profile_provenance.txt     kept parameterisations and VS30 statistics
+MSWL2_summary.csv                VS30 summary

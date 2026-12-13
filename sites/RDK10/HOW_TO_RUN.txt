@@ -1,0 +1,64 @@
+RDK10  -  how to reproduce the result in the record
+===================================================
+
+Files in this folder
+--------------------
+RDK10_dispersion.txt   Rayleigh-wave dispersion picks (frequency in Hz, slowness in s/m).
+                     Original file name: RDK10_newpick_disp.txt
+RDK10_ellipticity.txt  Array-median RayDec ellipticity (frequency, median, geometric
+                     standard deviation across nodes). Original file name: ellipticity_RDK10_median_flagged.txt
+
+Settings
+--------
+Parameterisation family reported : fine-surface (FS)
+Dispersion band inverted         : 6.4-19.2 Hz  (command limits: --disp-band 6.0 19.2)
+Ellipticity band inverted        : 3-10 Hz
+Maximum model depth              : 94 m
+Poisson's ratio                  : 0.20-0.49
+Optimiser runs                   : 6 per parameterisation
+
+Notes
+-----
+13 of the 15 deployed nodes had data; all 13 are in the ellipticity median.
+Dispersion picks below about 6 Hz form a flat plateau (array resolution limit) and are
+left out by the --disp-band limits.
+
+Run (from the top folder of the repository)
+-------------------------------------------
+Step 1. Inversion. Writes the model ensemble and a quality-control figure.
+
+python code/jointinversion_FSauto_v4.py RDK10 \
+    --disp sites/RDK10/RDK10_dispersion.txt \
+    --ell sites/RDK10/RDK10_ellipticity.txt \
+    --disp-band 6.0 19.2 --ell-band 3 10 --fine-surface --fs-bridge auto \
+    --max-depth 94 --nu-max 0.49 --maxrun 6 \
+    --outdir results/RDK10_FS
+
+Step 2. Look at the quality-control figure
+        results/RDK10_FS/RDK10_QC_parameterisations.png
+        and decide which parameterisations to keep.
+
+Step 3. Final figure, profile and VS30 from the kept parameterisations.
+
+python code/replot5.py RDK10 \
+    --disp sites/RDK10/RDK10_dispersion.txt \
+    --ell sites/RDK10/RDK10_ellipticity.txt \
+    --disp-band 6.0 19.2 --ell-band 3 10 \
+    --frac 0.1 --band-mode pooled --log-freq --layout pub --shade-resolution \
+    --zmax 94 --freq 2 25 --ell-freq 0.1 25 --vel 200 1400 --vs 0 2500 \
+    --outdir results/RDK10_FS
+
+Result in the record
+--------------------
+Parameterisations kept : FS5 to FS9 (all five)
+VS30 (m/s), median (16th-84th percentile) : 541 (478-604)
+Site class (NEHRP / ASSCM) : C/CD
+
+Outputs (in the --outdir folder)
+--------------------------------
+RDK10_ensemble.pkl               all sampled models and misfits
+RDK10_QC_parameterisations.png   fit of each parameterisation
+RDK10_RESULT.png / .pdf          dispersion, ellipticity and VS profile
+RDK10_profile.csv                median VS profile and percentile band with depth
+RDK10_profile_provenance.txt     kept parameterisations and VS30 statistics
+RDK10_summary.csv                VS30 summary

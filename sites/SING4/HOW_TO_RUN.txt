@@ -1,0 +1,65 @@
+SING4  -  how to reproduce the result in the record
+===================================================
+
+Files in this folder
+--------------------
+SING4_dispersion.txt   Rayleigh-wave dispersion picks (frequency in Hz, slowness in s/m).
+                     Original file name: SING4_newpick_disp.txt
+SING4_ellipticity.txt  Array-median RayDec ellipticity (frequency, median, geometric
+                     standard deviation across nodes). Original file name: ellipticity_SING4_median.txt
+
+Settings
+--------
+Parameterisation family reported : fine-surface (FS)
+Dispersion band inverted         : 7.0-17.8 Hz  (command limits: --disp-band 6.9 17.9)
+Ellipticity band inverted        : 4-15 Hz
+Maximum model depth              : 73 m
+Poisson's ratio                  : 0.20-0.49
+Optimiser runs                   : 6 per parameterisation
+
+Notes
+-----
+No node was excluded from the ellipticity median.
+The nine lowest-frequency picks form a flat plateau and are left out by --disp-band.
+Sensitivity test in the record: add  --fs-deep-max 3.6  to the inversion command
+(VS30 548, p16-p84 518-740 m/s).
+
+Run (from the top folder of the repository)
+-------------------------------------------
+Step 1. Inversion. Writes the model ensemble and a quality-control figure.
+
+python code/jointinversion_FSauto_v4.py SING4 \
+    --disp sites/SING4/SING4_dispersion.txt \
+    --ell sites/SING4/SING4_ellipticity.txt \
+    --disp-band 6.9 17.9 --ell-band 4 15 --fine-surface --fs-bridge auto \
+    --max-depth 73 --nu-max 0.49 --maxrun 6 \
+    --outdir results/SING4_FS
+
+Step 2. Look at the quality-control figure
+        results/SING4_FS/SING4_QC_parameterisations.png
+        and decide which parameterisations to keep.
+
+Step 3. Final figure, profile and VS30 from the kept parameterisations.
+
+python code/replot5.py SING4 \
+    --disp sites/SING4/SING4_dispersion.txt \
+    --ell sites/SING4/SING4_ellipticity.txt \
+    --disp-band 6.9 17.9 --ell-band 4 15 --exclude-params FS9 \
+    --frac 0.1 --band-mode pooled --log-freq --layout pub --shade-resolution \
+    --zmax 73 --freq 2 25 --ell-freq 0.1 25 --vel 200 1400 --vs 0 4000 --ell-y 0 2 \
+    --outdir results/SING4_FS
+
+Result in the record
+--------------------
+Parameterisations kept : FS5 to FS8 (FS9 excluded on inspection)
+VS30 (m/s), median (16th-84th percentile) : 531 (502-542)
+Site class (NEHRP / ASSCM) : C/CD
+
+Outputs (in the --outdir folder)
+--------------------------------
+SING4_ensemble.pkl               all sampled models and misfits
+SING4_QC_parameterisations.png   fit of each parameterisation
+SING4_RESULT.png / .pdf          dispersion, ellipticity and VS profile
+SING4_profile.csv                median VS profile and percentile band with depth
+SING4_profile_provenance.txt     kept parameterisations and VS30 statistics
+SING4_summary.csv                VS30 summary

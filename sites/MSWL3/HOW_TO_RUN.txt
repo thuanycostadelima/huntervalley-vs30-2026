@@ -1,0 +1,88 @@
+MSWL3  -  how to reproduce the result in the record
+===================================================
+
+Files in this folder
+--------------------
+MSWL3_dispersion.txt   Rayleigh-wave dispersion picks (frequency in Hz, slowness in s/m).
+                     Original file name: MSWL3_reza_disp.txt
+MSWL3_ellipticity.txt  Array-median RayDec ellipticity (frequency, median, geometric
+                     standard deviation across nodes). Original file name: ellipticity_MSWL3_median_flagged.txt
+
+Settings
+--------
+Parameterisation family reported : layering by number and by ratio (LN/LR)
+Dispersion band inverted         : 5.8-21.3 Hz  (command limits: --disp-band 5.7 21.4)
+Ellipticity band inverted        : 10-20 Hz
+Maximum model depth              : 219 m
+Poisson's ratio                  : 0.20-0.49
+Optimiser runs                   : 6 per parameterisation
+
+Notes
+-----
+Deployed 16 September 2025 (the other sites: June 2025); near-linear array.
+Three of the 12 nodes are excluded from the ellipticity median (the "flagged" file).
+The dispersion picks are those made by R. Ebrahimi with Geopsy.
+Both families fit this site with the final settings. LN/LR is reported (it imposes
+fewer prior constraints on the shallow velocities); the fine-surface result is given
+below for comparison.
+
+Run (from the top folder of the repository)
+-------------------------------------------
+Step 1. Inversion. Writes the model ensemble and a quality-control figure.
+
+python code/jointinversion_FSauto_v4.py MSWL3 \
+    --disp sites/MSWL3/MSWL3_dispersion.txt \
+    --ell sites/MSWL3/MSWL3_ellipticity.txt \
+    --disp-band 5.7 21.4 --ell-band 10 20 \
+    --max-depth 219 --nu-max 0.49 --maxrun 6 \
+    --outdir results/MSWL3_LNLR
+
+Step 2. Look at the quality-control figure
+        results/MSWL3_LNLR/MSWL3_QC_parameterisations.png
+        and decide which parameterisations to keep.
+
+Step 3. Final figure, profile and VS30 from the kept parameterisations.
+
+python code/replot5.py MSWL3 \
+    --disp sites/MSWL3/MSWL3_dispersion.txt \
+    --ell sites/MSWL3/MSWL3_ellipticity.txt \
+    --disp-band 5.7 21.4 --ell-band 10 20 --exclude-params LN3 LN4 LN5 LR2.0 LR3.0 \
+    --frac 0.1 --band-mode pooled --log-freq --layout pub --shade-resolution \
+    --zmax 219 --freq 4 25 --ell-freq 1 25 --vel 700 2700 --vs 0 4000 --ell-y 0 3 \
+    --outdir results/MSWL3_LNLR
+
+Result in the record
+--------------------
+Parameterisations kept : LN6, LN7, LR1.2, LR1.5
+VS30 (m/s), median (16th-84th percentile) : 930 (796-1027)
+Site class (NEHRP / ASSCM) : B/BC
+
+Other family, for comparison (FS)
+---------------------------------
+
+python code/jointinversion_FSauto_v4.py MSWL3 \
+    --disp sites/MSWL3/MSWL3_dispersion.txt \
+    --ell sites/MSWL3/MSWL3_ellipticity.txt \
+    --disp-band 5.7 21.4 --ell-band 10 20 --fine-surface --fs-bridge auto \
+    --max-depth 219 --nu-max 0.49 --maxrun 6 \
+    --outdir results/MSWL3_FS
+
+python code/replot5.py MSWL3 \
+    --disp sites/MSWL3/MSWL3_dispersion.txt \
+    --ell sites/MSWL3/MSWL3_ellipticity.txt \
+    --disp-band 5.7 21.4 --ell-band 10 20 \
+    --frac 0.1 --band-mode pooled --log-freq --layout pub --shade-resolution \
+    --zmax 219 --freq 4 25 --ell-freq 1 25 --vel 700 2700 --vs 0 4000 --ell-y 0 3 \
+    --outdir results/MSWL3_FS
+
+Parameterisations kept : FS5 to FS9 (all five)
+VS30 (m/s) : 850 (801-925)
+
+Outputs (in the --outdir folder)
+--------------------------------
+MSWL3_ensemble.pkl               all sampled models and misfits
+MSWL3_QC_parameterisations.png   fit of each parameterisation
+MSWL3_RESULT.png / .pdf          dispersion, ellipticity and VS profile
+MSWL3_profile.csv                median VS profile and percentile band with depth
+MSWL3_profile_provenance.txt     kept parameterisations and VS30 statistics
+MSWL3_summary.csv                VS30 summary

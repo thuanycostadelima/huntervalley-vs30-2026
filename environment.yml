@@ -1,0 +1,15 @@
+name: swinv
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - numpy
+  - scipy
+  - pandas
+  - matplotlib
+  - numba
+  - pip
+  - pip:
+      - disba==0.7.0
+      - evodcinv==2.2.2
+      - stochopy==2.3.0
