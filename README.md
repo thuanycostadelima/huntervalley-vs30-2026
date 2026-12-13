@@ -1,16 +1,14 @@
 # Hunter Valley VS30: joint inversion of Rayleigh-wave dispersion and ellipticity
 
-Code and input data behind the Geoscience Australia Record
-
-> Costa de Lima, T. P., Allen, T. I., Ebrahimi, R. (2026). *Shear-Wave Velocity
+Code and input data
+> Costa de Lima, T., Allen, T. I., Ebrahimi, R. (2026). *Shear-Wave Velocity
 > Measurements from Seismic Nodal Array Analysis in the Hunter Valley, New South
 > Wales.* Record 2026/xx. Geoscience Australia, Canberra.
-> *(record number and DOI to be added on publication)*
+> *(record number and DOI: --)*
 
-The record reports shear-wave velocity (VS) profiles and VS30 at eight sites in the
+This study reports shear-wave velocity (VS) profiles and VS30 at sites in the
 Hunter Valley, New South Wales, from ambient-noise recordings of temporary nodal
 arrays. This repository holds what is needed to reproduce the inversions:
-
 - the inversion and plotting code,
 - for each site, the dispersion curve and the ellipticity curve that were inverted,
 - for each site, a text file with the exact commands and settings used.
@@ -18,7 +16,7 @@ arrays. This repository holds what is needed to reproduce the inversions:
 ## What the code does
 
 For each site the fundamental-mode Rayleigh-wave phase-velocity dispersion curve and
-the Rayleigh-wave ellipticity curve (RayDec) are inverted together for a layered
+the Rayleigh-wave ellipticity curve are inverted together for a layered
 VS model. The forward problem is solved with
 [disba](https://github.com/keurfonluu/disba) and the search uses competitive particle
 swarm optimisation through [evodcinv](https://github.com/keurfonluu/evodcinv).
