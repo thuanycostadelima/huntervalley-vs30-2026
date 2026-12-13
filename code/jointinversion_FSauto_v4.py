@@ -21,28 +21,35 @@
    <SITE>_profile.csv               : Vs(z) median / p16 / p84
    <SITE>_summary.csv               : Vs30 stats, misfits, exclusions
    <SITE>_ensemble.pkl              : all models + misfits (re-plot without re-running)
-================================================================================
 
- CHANGES vs the original jointinversion.py (this is jointinversion_FSauto.py):
+ Software used (please cite these if you use this code)
+   Forward modelling of Rayleigh-wave dispersion and ellipticity:
+     disba (Luu, 2024), a Python/numba implementation of the surf96 codes of
+     Computer Programs in Seismology (Herrmann, 2013).
+   Inversion and optimiser:
+     evodcinv (Luu, 2023b), with competitive particle swarm optimisation
+     (Luu et al., 2018) from stochopy (Luu, 2023a).
+   Layering-by-number and layering-by-ratio parameterisations follow the ideas
+   of Geopsy/dinver (Wathelet et al., 2020), Cox & Teague (2016) and
+   Vantassel & Cox (2020).
 
- 1. --fs-bridge auto  (fine-surface only)
-    The fine-surface (FS) parameterisation previously placed a soft fine
-    near-surface stack directly over a half-space, so at low fine-layer counts
-    the half-space began as shallow as ~55 m and everything below was a single
-    unconstrained layer. Passing --fs-bridge auto now fills the gap from the
-    base of the fine stack down to ZMAX with geometrically-thickening free
-    layers (count set automatically by the gap size, capped at FS_BRIDGE_MAX),
-    so the model is LAYERED - and therefore constrained - all the way to the
-    empirical max depth (ZMAX = V(f_min) / (2 f_min)), with only a thin
-    half-space below. --fs-bridge N (integer) keeps the old fixed-count
-    behaviour; --fs-bridge 0 (default) keeps fine-then-halfspace.
+ References
+   Cox, B. R., & Teague, D. P. (2016). Geophys. J. Int., 207(1), 422-438.
+     https://doi.org/10.1093/gji/ggw282
+   Herrmann, R. B. (2013). Seismol. Res. Lett., 84(6), 1081-1088.
+     https://doi.org/10.1785/0220110096
+   Luu, K. (2023a). stochopy v2.3.0. Zenodo. https://doi.org/10.5281/zenodo.8007841
+   Luu, K. (2023b). evodcinv v2.2.2. Zenodo. https://doi.org/10.5281/zenodo.10112876
+   Luu, K. (2024). disba v0.7.0. Zenodo. https://doi.org/10.5281/zenodo.14534395
+   Luu, K., Noble, M., Gesret, A., Belayouni, N., & Roux, P.-F. (2018).
+     Comput. Geosci., 113, 81-93. https://doi.org/10.1016/j.cageo.2018.01.016
+   Vantassel, J. P., & Cox, B. R. (2020). Geophys. J. Int., 224(2), 1141-1156.
+     https://doi.org/10.1093/gji/ggaa426
+   Wathelet, M., et al. (2020). Seismol. Res. Lett., 91(3), 1878-1889.
+     https://doi.org/10.1785/0220190360
 
- 2. N_DISP_RESAMPLE = 25  (was 14)
-    Dispersion is resampled to 25 log-spaced points in FREQUENCY space (was
-    14). Harmless at sparse-pick sites (Vs30 unchanged - upsampling adds no
-    information) and helpful at dense-pick sites where 14 would downsample real
-    curvature. Per-curve misfit normalisation means the count does not affect
-    the dispersion/ellipticity balance.
+ Contact: Thuany Costa de Lima, Geoscience Australia
+          thuany.costadelima@ga.gov.au
 ================================================================================
 """
 
@@ -653,7 +660,7 @@ def figure_result(ens, obs, ell_full, ref, stats, retained, excluded):
 
 
 def _shared_legend(fig, ax_source, ncol=6, y=-0.02):
-    """One legend for the whole figure, below the panels — parameterisation
+    """One legend for the whole figure, below the panels: parameterisation
     curves only. Data/pick/ellipticity entries live inside their own panels."""
     handles, labels = ax_source.get_legend_handles_labels()
     skip = {"Inverted data", "Disp manual picks", "Rayleigh ellipticity", "Observed"}

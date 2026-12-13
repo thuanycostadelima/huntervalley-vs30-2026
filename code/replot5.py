@@ -1,11 +1,18 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-replot.py  -- regenerate the QC and RESULT figures from a saved ensemble,
+replot5.py  -- regenerate the QC and RESULT figures from a saved ensemble,
 WITHOUT re-running the inversion. Reads <SITE>_ensemble.pkl.
 
 Use this to tweak axis limits, the plotted frequency range, colours, etc.
-Edit the CONFIG block, then:  python replot.py
+Edit the CONFIG block, or use the command-line options (see --help).
+
+The model curves are computed with disba (Luu, 2024,
+https://doi.org/10.5281/zenodo.14534395). See jointinversion_FSauto_v4.py for
+the full list of software and references.
+
+Contact: Thuany Costa de Lima, Geoscience Australia
+         thuany.costadelima@ga.gov.au
 """
 
 import os
@@ -499,7 +506,7 @@ def main():
     ret = [k for k in results if k not in excl]
     print(f"RESULT ensemble: retained {ret}  |  excluded {excl}")
     if not ret:
-        raise SystemExit("All parameterisations excluded — nothing to plot.")
+        raise SystemExit("All parameterisations excluded: nothing to plot.")
 
     # RESULT = variability ACROSS parameterisations. For each retained
     # parameterisation we take its best-ENSEMBLE_FRACTION median (the curve

@@ -140,6 +140,32 @@ three-component beamforming and MSPAC analyses of the array recordings. The
 ellipticity curves are array medians of single-node RayDec estimates. The raw
 waveforms are not included here.
 
+## Software and references
+
+This code relies on software written by others. Please cite it as well:
+
+- **Forward modelling** of Rayleigh-wave dispersion and ellipticity: `disba` (Luu, 2024),
+  a Python/numba implementation of the surf96 codes of Computer Programs in Seismology
+  (Herrmann, 2013).
+- **Inversion**: `evodcinv` (Luu, 2023b), with competitive particle swarm optimisation
+  (Luu et al., 2018) from `stochopy` (Luu, 2023a).
+- **Parameterisations**: layering by number and by ratio follow the ideas of Geopsy/dinver
+  (Wathelet et al., 2020), Cox & Teague (2016) and Vantassel & Cox (2020).
+- **Input curves**: dispersion picked in Geopsy (Wathelet et al., 2020); ellipticity from
+  RayDec (Hobiger et al., 2009).
+
+References
+
+- Cox, B. R., & Teague, D. P. (2016). Layering ratios: a systematic approach to the inversion of surface wave data in the absence of a priori information. *Geophysical Journal International*, 207(1), 422-438. https://doi.org/10.1093/gji/ggw282
+- Herrmann, R. B. (2013). Computer Programs in Seismology: an evolving tool for instruction and research. *Seismological Research Letters*, 84(6), 1081-1088. https://doi.org/10.1785/0220110096
+- Hobiger, M., Bard, P.-Y., Cornou, C., & Le Bihan, N. (2009). Single station determination of Rayleigh wave ellipticity by using the random decrement technique (RayDec). *Geophysical Research Letters*, 36(14). https://doi.org/10.1029/2009GL038863
+- Luu, K. (2023a). stochopy: Python library for stochastic numerical optimization (v2.3.0). Zenodo. https://doi.org/10.5281/zenodo.8007841
+- Luu, K. (2023b). evodcinv: Inversion of dispersion curves using Evolutionary Algorithms (v2.2.2). Zenodo. https://doi.org/10.5281/zenodo.10112876
+- Luu, K. (2024). disba: Numba-accelerated computation of surface wave dispersion (v0.7.0). Zenodo. https://doi.org/10.5281/zenodo.14534395
+- Luu, K., Noble, M., Gesret, A., Belayouni, N., & Roux, P.-F. (2018). A parallel competitive Particle Swarm Optimization for non-linear first arrival traveltime tomography and uncertainty quantification. *Computers & Geosciences*, 113, 81-93. https://doi.org/10.1016/j.cageo.2018.01.016
+- Vantassel, J. P., & Cox, B. R. (2020). SWinvert: a workflow for performing rigorous 1-D surface wave inversions. *Geophysical Journal International*, 224(2), 1141-1156. https://doi.org/10.1093/gji/ggaa426
+- Wathelet, M., Chatelain, J.-L., Cornou, C., Di Giulio, G., Guillier, B., Ohrnberger, M., & Savvaidis, A. (2020). Geopsy: a user-friendly open-source tool set for ambient vibration processing. *Seismological Research Letters*, 91(3), 1878-1889. https://doi.org/10.1785/0220190360
+
 ## Licence and citation
 
 Licence: to be confirmed with Geoscience Australia before public release.
@@ -147,4 +173,4 @@ Please cite the record above if you use this code or data.
 
 ## Contact
 
-Thuany Costa de Lima, Geoscience Australia.
+Thuany Costa de Lima, Geoscience Australia (thuany.costadelima@ga.gov.au).
