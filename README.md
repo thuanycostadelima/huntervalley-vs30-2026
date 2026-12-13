@@ -168,7 +168,7 @@ References
 
 ## Licence and citation
 
-Licence: to be confirmed with Geoscience Australia before public release.
+Licence: --
 Please cite the record above if you use this code or data.
 
 ## Contact
