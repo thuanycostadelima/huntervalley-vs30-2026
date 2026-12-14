@@ -84,7 +84,7 @@ python code/replot5.py SING1 \
     --outdir results/SING1_FS
 ```
 
-An inversion takes roughly 15 to 30 minutes per site on a laptop. The optimiser is
+An inversion takes roughly 15 minutes per site on a laptop. The optimiser is
 stochastic, so a repeat run can differ slightly from the values in the record.
 
 ## Main options
@@ -135,12 +135,11 @@ adopts an uncertainty of about 10% on VS30 (Section 6.3).
 
 The dispersion curves were picked in Geopsy from frequency-wavenumber (Capon),
 three-component beamforming and MSPAC analyses of the array recordings. The
-ellipticity curves are array medians of single-node RayDec estimates. The raw
-waveforms are not included here.
+ellipticity curves are array medians of single-node RayDec estimates.
 
 ## Software and references
 
-This code relies on software written by others. Please cite it as well:
+This code relies on software written by others. Please cite them accordingly:
 
 - **Forward modelling** of Rayleigh-wave dispersion and ellipticity: `disba` (Luu, 2024),
   a Python/numba implementation of the surf96 codes of Computer Programs in Seismology
