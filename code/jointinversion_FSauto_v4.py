@@ -2,10 +2,10 @@
 # -*- coding: utf-8 -*-
 """
 ================================================================================
- JOINT INVERSION OF RAYLEIGH DISPERSION + RayDec ELLIPTICITY
+ JOINT INVERSION OF RAYLEIGH DISPERSION and ELLIPTICITY
  for Vs profile and Vs30, with model-space ensemble uncertainty.
 
- Independent cross-check of the Geopsy/dinver workflow, built on:
+ Independent cross-check of the Geopsy/dinver workflow, which we built on:
      disba    -> forward modelling (Rayleigh phase velocity + ellipticity)
      evodcinv -> global optimisation (CPSO) over layered-earth parameterisations
 
